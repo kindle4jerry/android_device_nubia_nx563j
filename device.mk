@@ -39,7 +39,6 @@ TARGET_SCREEN_WIDTH := 1080
 # Camera
 PRODUCT_PACKAGES += \
     libNubiaImageAlgorithm_shim \
-    libfui \
     libui_shim.vendor_32
 
 # Consumerir
@@ -70,7 +69,6 @@ PRODUCT_PACKAGES += \
 # NFC
 PRODUCT_PACKAGES += \
     com.android.nfc_extras \
-    NfcNci \
     Tag
 
 PRODUCT_PACKAGES += \
@@ -98,10 +96,8 @@ PRODUCT_PACKAGES += \
 
 # VNDK
 # Update this list with what each blob is actually for
-# libgui_vendor: libnubia_effect.so, camera.msm8998.so
 # libstdc++: camera.msm8998
 PRODUCT_PACKAGES += \
-    libgui_vendor \
     libstdc++.vendor
 
 # Wifi
