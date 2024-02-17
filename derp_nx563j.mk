@@ -21,12 +21,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from nx563j device
 $(call inherit-product, device/nubia/nx563j/device.mk)
 
-# Inherit some common PixelExperience stuff.
-$(call inherit-product, vendor/aosp/config/common_full_phone.mk)
+# Inherit some common DerpFest stuff.
+$(call inherit-product, vendor/derp/config/common_full_phone.mk)
 
 
 # Device identifier. This must come after all inclusions
-PRODUCT_NAME := aosp_nx563j
+PRODUCT_NAME := derp_nx563j
 PRODUCT_BRAND := Nubia
 PRODUCT_DEVICE := nx563j
 PRODUCT_MANUFACTURER := Nubia

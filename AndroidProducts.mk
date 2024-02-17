@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/aosp_nx563j.mk
+    $(LOCAL_DIR)/derp_nx563j.mk
 
 COMMON_LUNCH_CHOICES := \
-    aosp_nx563j-user \
-    aosp_nx563j-userdebug \
-    aosp_nx563j-eng
+    derp_nx563j-user \
+    derp_nx563j-userdebug \
+    derp_nx563j-eng
