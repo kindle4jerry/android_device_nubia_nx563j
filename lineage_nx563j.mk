@@ -24,6 +24,10 @@ $(call inherit-product, device/nubia/nx563j/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# DerpFest Flags
+DERPFEST_BUILD_TYPE := Unofficial
+DERPFEST_BUILD_VARIANT := Stable
+
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := lineage_nx563j
 PRODUCT_BRAND := Nubia
