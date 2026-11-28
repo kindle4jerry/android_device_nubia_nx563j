@@ -1,64 +1,54 @@
 /*
- * Copyright (C) 2021 The LineageOS Project
+ * Copyright (C) 2021-2025 The LineageOS Project
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * SPDX-License-Identifier: Apache-2.0
  */
+
+#include "KeySwapper.h"
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 
-#include "KeySwapper.h"
-
+namespace aidl {
 namespace vendor {
 namespace lineage {
 namespace touch {
-namespace V1_0 {
-namespace implementation {
 
+namespace {
 constexpr const char kControlPath[] = "/sys/class/touch/tpnode/synaptics/reversed_keys";
+}  // namespace
 
 KeySwapper::KeySwapper() {
     mHasKeySwapper = !access(kControlPath, F_OK);
 }
 
-// Methods from ::vendor::lineage::touch::V1_0::IKeySwapper follow.
-Return<bool> KeySwapper::isEnabled() {
+ndk::ScopedAStatus KeySwapper::getEnabled(bool* _aidl_return) {
     std::string buf;
 
-    if (!mHasKeySwapper) return false;
+    *_aidl_return = false;
+    if (!mHasKeySwapper) return ndk::ScopedAStatus::ok();
 
     if (!android::base::ReadFileToString(kControlPath, &buf)) {
         LOG(ERROR) << "Failed to read " << kControlPath;
-        return false;
+        return ndk::ScopedAStatus::ok();
     }
 
-    return std::stoi(android::base::Trim(buf)) == 1;
+    *_aidl_return = std::stoi(android::base::Trim(buf)) == 1;
+    return ndk::ScopedAStatus::ok();
 }
 
-Return<bool> KeySwapper::setEnabled(bool enabled) {
-    if (!mHasKeySwapper) return false;
+ndk::ScopedAStatus KeySwapper::setEnabled(bool enabled) {
+    if (!mHasKeySwapper) return ndk::ScopedAStatus::ok();
 
-    if (!android::base::WriteStringToFile((enabled ? "1" : "0"), kControlPath)) {
+    if (!android::base::WriteStringToFile(enabled ? "1" : "0", kControlPath)) {
         LOG(ERROR) << "Failed to write " << kControlPath;
-        return false;
     }
 
-    return true;
+    return ndk::ScopedAStatus::ok();
 }
 
-}  // namespace implementation
-}  // namespace V1_0
 }  // namespace touch
 }  // namespace lineage
-}  // namespace vendor 
+}  // namespace vendor
+}  // namespace aidl

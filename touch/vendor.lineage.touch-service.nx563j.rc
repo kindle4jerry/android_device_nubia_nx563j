@@ -1,0 +1,4 @@
+service vendor.touch-nx563j /vendor/bin/hw/vendor.lineage.touch-service.nx563j
+    class hal
+    user system
+    group system
