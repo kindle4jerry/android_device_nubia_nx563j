@@ -68,7 +68,7 @@ PRODUCT_PACKAGES += \
 
 # Lineage hardware
 PRODUCT_PACKAGES += \
-    vendor.lineage.touch@1.0-service.nx563j
+    vendor.lineage.touch-service.nx563j
 
 # NFC
 PRODUCT_PACKAGES += \
