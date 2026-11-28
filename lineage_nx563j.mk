@@ -24,6 +24,13 @@ $(call inherit-product, device/nubia/nx563j/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# eBPF: the 4.4 kernel carries Nanhumly's 5.10-level eBPF backport.  Android's
+# bpf loader reads ro.bpf.kver_override instead of uname(2).  product.prop also
+# carries it, but placing it in /system/build.prop guarantees that it is loaded
+# before the product partition properties: netbpfload runs during late-init and
+# must not see kernel 4.4 and skip loading all networking BPF programs.
+PRODUCT_SYSTEM_PROPERTIES += ro.bpf.kver_override=5.10.239
+
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := lineage_nx563j
 PRODUCT_BRAND := Nubia
