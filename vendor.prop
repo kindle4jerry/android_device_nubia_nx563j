@@ -9,3 +9,6 @@ ro.hardware.nfc_nci=bcm2079x.default
 
 # Thermal
 ro.vendor.thermal.product=0
+
+# Tap to wake (nubia synaptics wake_gesture sysfs node, written by the power HAL)
+ro.vendor.tap_to_wake_node=/sys/class/touch/tpnode/synaptics/wake_gesture

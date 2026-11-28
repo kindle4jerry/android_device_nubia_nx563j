@@ -35,3 +35,6 @@
 # Vibrator
 /vendor/bin/hw/android\.hardware\.vibrator-service\.nubia                                                       u:object_r:hal_vibrator_default_exec:s0
 /sys/devices/virtual/timed_output/vibrator(/.*)?                                                                u:object_r:sysfs_vibrator:s0
+# Tap to wake node (also label the resolved sysfs path under the input device)
+/sys/class/touch/tpnode/synaptics/wake_gesture u:object_r:sysfs_tp_wake_gesture:s0
+/sys/devices/soc/c179000\.i2c/i2c-5/5-0020/input/input[0-9]+/wake_gesture u:object_r:sysfs_tp_wake_gesture:s0

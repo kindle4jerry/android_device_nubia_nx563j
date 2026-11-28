@@ -51,7 +51,11 @@ on post-fs-data
 
     # Wakeup gesture
     chown system system /sys/class/touch/tpnode/synaptics/wake_gesture
-    chmod 0644 /sys/class/touch/tpnode/synaptics/wake_gesture
+    # 0664 instead of 0644: the LineageOS power HAL runs as root but without
+    # CAP_DAC_OVERRIDE (hal_power_default), and its supplementary group is
+    # system, so group-write lets it toggle double tap to wake (stored in
+    # enable_wakeup_gesture by the nubia synaptics driver).
+    chmod 0664 /sys/class/touch/tpnode/synaptics/wake_gesture
 
     # 0dbutton
     chown system system /sys/class/touch/tpnode/synaptics/0dbutton

@@ -1,2 +1,4 @@
 allow hal_power_default sysfs_sectouch:dir search;
 allow hal_power_default sysfs_sectouch:file { open write };
+allow hal_power_default sysfs_tp_wake_gesture:file rw_file_perms;
+allow hal_power_default sysfs:dir search;
