@@ -9,3 +9,5 @@ type sysfs_proximity_sensor, sysfs_type, fs_type;
 
 # Touchscreen
 type sysfs_tp_revkeys, sysfs_type, fs_type;
+# Tap to wake (synaptics wake_gesture)
+type sysfs_tp_wake_gesture, sysfs_type, fs_type;

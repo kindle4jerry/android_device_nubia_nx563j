@@ -49,3 +49,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=NX563J \
     SystemDevice=NX563J \
     SystemName=NX563J
+
+# Power HAL: use the device specific mode extension for double tap to wake
+$(call add_soong_config_namespace,power_libperfmgr)
+$(call add_soong_config_var_value,power_libperfmgr,mode_extension_lib,//device/nubia/nx563j/power:libperfmgr-ext-nx563j)
