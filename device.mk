@@ -62,6 +62,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/nubia_synaptics_dsx.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/nubia_synaptics_dsx.kl
 
+# Camera
+# nx563j: malloc padding shim for the closed Nubia camera HAL (see
+# libshims/camshim/).  It is loaded via DT_NEEDED from the patched
+# camera.msm8998.so blob and pads >=64 KiB allocations so the AFD/ASD tuning
+# buffer over-read stays inside the allocation.
+PRODUCT_PACKAGES += \
+    libcamshim
+
 # Lights
 PRODUCT_PACKAGES += \
     android.hardware.light-service.nx563j

@@ -1,0 +1,32 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Malloc padding shim for the closed Nubia NX563J camera HAL: adds 0x100 bytes
+// of slack to >= 64 KiB allocations so the HAL's +0xd8 AFD/ASD tuning buffer
+// over-read stays inside the allocation.
+//
+// Loaded as a DT_NEEDED dependency of the patched camera.msm8998.so blob
+// (patchelf --add-needed, LineageOS extract-utils blob_fixup style) and built
+// with -Wl,-z,global so bionic searches its malloc/free before libc's.
+cc_library_shared {
+    name: "libcamshim",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["camshim.c"],
+    cflags: [
+        "-Wall",
+        "-Wno-deprecated-declarations",
+        "-std=gnu11",
+        "-DCAM_PAD_BYTES=0x100u",
+        "-DCAM_PAD_THRESHOLD=65536u",
+    ],
+    stl: "none",
+    ldflags: ["-Wl,-z,global"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+}
