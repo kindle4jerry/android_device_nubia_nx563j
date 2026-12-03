@@ -22,6 +22,7 @@ from extract_utils.fixups_lib import (
 )
 
 namespace_imports = [
+    'device/nubia/nx563j',
     'device/nubia/msm8998-common',
     'hardware/qcom-caf/msm8998',
     'vendor/nubia/msm8998-common',
@@ -35,7 +36,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/hw/camera.msm8998.so': blob_fixup()
         .fix_soname()
         .remove_needed('libgui.so')
-        .remove_needed('libandroid.so'),
+        .remove_needed('libandroid.so')
+        # nx563j: malloc padding shim for the camera HAL (see
+        # device/nubia/nx563j/libshims/camshim).  DT_NEEDED lets the linker load
+        # the shim without LD_PRELOAD/bionic changes (LineageOS blob_fixup style).
+        .add_needed('libcamshim.so'),
     (
      'vendor/lib/libnubia_effect.so',
      'vendor/lib64/libnubia_effect.so'
