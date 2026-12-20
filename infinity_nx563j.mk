@@ -14,6 +14,11 @@
 # limitations under the License.
 #
 
+# Project Infinity X build flags
+INFINITY_MAINTAINER := kindle4jerry
+TARGET_HAS_UDFPS := false
+WITH_GAPPS := true
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
@@ -30,6 +35,12 @@ $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 # before the product partition properties: netbpfload runs during late-init and
 # must not see kernel 4.4 and skip loading all networking BPF programs.
 PRODUCT_SYSTEM_PROPERTIES += ro.bpf.kver_override=5.10.239
+
+# Project Infinity X device info
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.product.marketname=Nubia Z17 \
+    ro.infinity.soc=Snapdragon 835 \
+    ro.infinity.camera=23MP + 12MP
 
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := infinity_nx563j
