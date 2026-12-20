@@ -14,4 +14,7 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_nx563j.mk
+    $(LOCAL_DIR)/infinity_nx563j.mk
+
+COMMON_LUNCH_CHOICES := \
+    infinity_nx563j-userdebug

@@ -21,8 +21,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from nx563j device
 $(call inherit-product, device/nubia/nx563j/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common Infinity stuff.
+$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
 # eBPF: the 4.4 kernel carries Nanhumly's 5.10-level eBPF backport.  Android's
 # bpf loader reads ro.bpf.kver_override instead of uname(2).  product.prop also
@@ -32,7 +32,7 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 PRODUCT_SYSTEM_PROPERTIES += ro.bpf.kver_override=5.10.239
 
 # Device identifier. This must come after all inclusions
-PRODUCT_NAME := lineage_nx563j
+PRODUCT_NAME := infinity_nx563j
 PRODUCT_BRAND := Nubia
 PRODUCT_DEVICE := nx563j
 PRODUCT_MANUFACTURER := Nubia
