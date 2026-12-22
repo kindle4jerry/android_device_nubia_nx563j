@@ -40,7 +40,9 @@ PRODUCT_SYSTEM_PROPERTIES += ro.bpf.kver_override=5.10.239
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.product.marketname=Nubia Z17 \
     ro.infinity.soc=Snapdragon 835 \
-    ro.infinity.camera=23MP + 12MP
+    ro.infinity.camera=12MP + 23MP \
+    ro.infinity.battery=3200mAh \
+    ro.infinity.display=1080 x 1920, 60 Hz
 
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := infinity_nx563j
