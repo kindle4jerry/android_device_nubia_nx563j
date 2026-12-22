@@ -36,14 +36,6 @@ $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 # must not see kernel 4.4 and skip loading all networking BPF programs.
 PRODUCT_SYSTEM_PROPERTIES += ro.bpf.kver_override=5.10.239
 
-# Project Infinity X device info
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.product.marketname=Nubia Z17 \
-    ro.infinity.soc=Snapdragon 835 \
-    ro.infinity.camera=12MP + 23MP \
-    ro.infinity.battery=3200mAh \
-    ro.infinity.display=1080 x 1920, 60 Hz
-
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := infinity_nx563j
 PRODUCT_BRAND := Nubia

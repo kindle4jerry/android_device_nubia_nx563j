@@ -1,0 +1,6 @@
+# Project Infinity X device info
+ro.product.marketname=Nubia Z17
+ro.infinity.soc=Snapdragon 835
+ro.infinity.camera=12MP + 23MP
+ro.infinity.battery=3200mAh
+ro.infinity.display=1080 x 1920, 60 Hz
