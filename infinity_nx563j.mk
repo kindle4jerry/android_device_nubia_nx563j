@@ -17,7 +17,7 @@
 # Project Infinity X build flags
 INFINITY_MAINTAINER := kindle4jerry
 TARGET_HAS_UDFPS := false
-WITH_GAPPS := true
+WITH_GAPPS ?= true
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
