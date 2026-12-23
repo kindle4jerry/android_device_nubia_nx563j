@@ -17,4 +17,6 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/infinity_nx563j.mk
 
 COMMON_LUNCH_CHOICES := \
+    infinity_nx563j-eng \
+    infinity_nx563j-user \
     infinity_nx563j-userdebug
